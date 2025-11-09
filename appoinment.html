@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointments - Hospital Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ✨ Professional animated background */
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(270deg, #74b9ff, #a29bfe, #6c5ce7);
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+nav {
+  width: 100%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+}
+nav h2 { color: #1976d2; }
+nav a {
+  text-decoration: none;
+  color: #1976d2;
+  margin: 0 10px;
+  font-weight: 500;
+}
+nav a:hover { text-decoration: underline; }
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  padding: 40px;
+  margin-top: 40px;
+  width: 80%;
+  max-width: 900px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+h2, h3 { color: #1976d2; }
+form input {
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 180px;
+}
+form button {
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #6fb1fc, #4364f7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+form button:hover {
+  background: linear-gradient(135deg, #4364f7, #1976d2);
+  transform: scale(1.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+th {
+  background: #1976d2;
+  color: white;
+}
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <h2>🏥 Hospital Management System</h2>
+  <div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="patients.html">Patients</a>
+    <a href="doctors.html">Doctors</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="login.html">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h2>📅 Appointments</h2>
+  <h3>Add New Appointment</h3>
+
+  <form id="appointmentForm">
+    <input type="text" id="aPatient" placeholder="Patient Name" required>
+    <input type="text" id="aDoctor" placeholder="Doctor Name" required>
+    <input type="date" id="aDate" required>
+    <input type="time" id="aTime" required>
+    <button type="submit">Add Appointment</button>
+  </form>
+
+  <table id="appointmentTable">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- appointments will appear here -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+const form = document.getElementById("appointmentForm");
+const table = document.querySelector("#appointmentTable tbody");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const patient = document.getElementById("aPatient").value;
+  const doctor = document.getElementById("aDoctor").value;
+  const date = document.getElementById("aDate").value;
+  const time = document.getElementById("aTime").value;
+
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${patient}</td>
+    <td>${doctor}</td>
+    <td>${date}</td>
+    <td>${time}</td>
+    <td><button onclick="this.parentElement.parentElement.remove()">❌ Delete</button></td>
+  `;
+  table.appendChild(row);
+  form.reset();
+});
+</script>
+</body>
+</html>
